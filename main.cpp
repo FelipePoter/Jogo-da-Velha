@@ -2,18 +2,20 @@
 
 using namespace std;
 
+const int TAM = 3;
+
 class Tabuleiro
 {
 public:
-  char tabuleiro[3][3];
+  char tabuleiro[TAM][TAM];
   int vencedor = 0;
 
   void iniciarTabuleiro()
   {
     char aux = '1';
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < TAM; i++)
     {
-      for (int j = 0; j < 3; j++)
+      for (int j = 0; j < TAM; j++)
       {
         tabuleiro[i][j] = aux;
         aux++;
@@ -29,39 +31,10 @@ public:
 
   void trocarPosicao(int pos, char c)
   {
-    switch (pos)
-    {
-    case 1:
-      tabuleiro[0][0] = c;
-      break;
-    case 2:
-      tabuleiro[0][1] = c;
-      break;
-    case 3:
-      tabuleiro[0][2] = c;
-      break;
-    case 4:
-      tabuleiro[1][0] = c;
-      break;
-    case 5:
-      tabuleiro[1][1] = c;
-      break;
-    case 6:
-      tabuleiro[1][2] = c;
-      break;
-    case 7:
-      tabuleiro[2][0] = c;
-      break;
-    case 8:
-      tabuleiro[2][1] = c;
-      break;
-    case 9:
-      tabuleiro[2][2] = c;
-      break;
+    int linha = (pos - 1) / 3;
+    int coluna = (pos - 1) % 3;
 
-    default:
-      break;
-    }
+    tabuleiro[linha][coluna] = c;
   };
 
   void verificar()
